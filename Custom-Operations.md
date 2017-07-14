@@ -49,3 +49,34 @@ jsonLogic.apply(rule, {"a": "ab"}); //false, match fails
 jsonLogic.apply(rule, {"a": "abc"}); //true, match succeeds, optional capture missing
 jsonLogic.apply(rule, {"a": "abcd"}); //false, match succeeds, optional capture present
 ```
+
+# Working with Intermediate Arrays
+
+The `var` operation supports getting array elements and object properties, but that's only helpful on things stored in the data object. What can we do for arrays and objects created in our code?
+
+```js
+var jsonLogic = require('json-logic-js');
+
+jsonLogic.add_operation('dotty', require('dotty') );
+var rule = {"dotty.get":[
+    {"merge":[
+        {"var":"actors"},
+        {"var":"models"}
+    ]},
+    "0"
+]};
+var data = {"actors":["David Duchovny"], "models":["Derek Zoolander", "Hansel"]};
+
+jsonLogic.apply(rule, data); //"David Duchovny"
+```
+
+You could also just write your own very very simple implementation (like we use in the temp variables example) like:
+```js
+jsonLogic.add_operation("index", function(a, b){
+    if(typeof a === 'undefined' || a === null){
+        return undefined;
+    }
+    return a[b];
+});
+```
+
