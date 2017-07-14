@@ -54,6 +54,8 @@ jsonLogic.apply(rule, {"a": "abcd"}); //false, match succeeds, optional capture 
 
 The `var` operation supports getting array elements and object properties, but that's only helpful on things stored in the data object. What can we do for arrays and objects created in our code?
 
+One crazy powerful solution would be to use the excellent [Dotty library](https://www.npmjs.com/package/dotty) which would also get you setters, search, and deep index lookup:
+
 ```js
 var jsonLogic = require('json-logic-js');
 
